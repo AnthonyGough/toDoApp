@@ -1,14 +1,26 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class User {
     private String username;
     private String password;
+
+    private ArrayList<ToDoItem> toDoItems;
 
     public User(String username, String password) {
         this.username = username;
         this.password = password;
     }
 
+    public List<ToDoItem> getToDoItems() {
+       return List.copyOf(toDoItems);
+    }
+
+    public void addToDoItems(ToDoItem item) {
+        toDoItems.add(item);
+    }
     /**
-     * Gets the username of the user.
+     * Gets the username of the user.to
      */
     public String getUsername() {
         return username;
